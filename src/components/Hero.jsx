@@ -1,7 +1,32 @@
-import { SpacemanCanvas } from ".";
+import { lazy, Suspense, useEffect, useState } from "react";
 import Position from "./Position";
 
-const Hero = ({ scrollContainer }) => {
+const SpacemanCanvas = lazy(() => import("./Spaceman"));
+
+const Hero = () => {
+  const [showSpaceman, setShowSpaceman] = useState(false);
+
+  useEffect(() => {
+    const isSmallScreen = window.matchMedia("(max-width: 767px)").matches;
+
+    if (isSmallScreen) {
+      return undefined;
+    }
+
+    const loadCanvas = () => setShowSpaceman(true);
+    const idleId = window.requestIdleCallback
+      ? window.requestIdleCallback(loadCanvas, { timeout: 1500 })
+      : window.setTimeout(loadCanvas, 800);
+
+    return () => {
+      if (window.cancelIdleCallback) {
+        window.cancelIdleCallback(idleId);
+      } else {
+        window.clearTimeout(idleId);
+      }
+    };
+  }, []);
+
   return (
     <section className="parallax">
       <div className='parallax__content absolute top-[10%] sm:top-[16%] lg:top-[24%] w-full mx-auto lg:pl-[38vh] lg:pr-[30vh] xl:pl-96 xl:pr-72 2xl:px-40 3xl:px-60 flex flex-col lg:flex-row items-start z-10'>
@@ -18,14 +43,18 @@ const Hero = ({ scrollContainer }) => {
         </div>
       </div>
 
-      <img className="parallax__stars" src="./parallax/1Stars.svg" alt="" />
-      <img className="parallax__planets" src="./parallax/2Planets.svg" alt="" />
-      <img className="parallax__mountain1" src="./parallax/3Mountain.svg" alt="" />
-      <img className="parallax__mountain2" src="./parallax/4Mountain.svg" alt="" />
-      <img className="parallax__crater" src="./parallax/5Crater.svg" alt="" />
-      <img className="parallax__sun" src="./parallax/6Sun.svg" alt="" />
+      <img className="parallax__stars" src="./parallax/1Stars.svg" alt="" fetchpriority="high" />
+      <img className="parallax__planets" src="./parallax/2Planets.svg" alt="" decoding="async" />
+      <img className="parallax__mountain1" src="./parallax/3Mountain.svg" alt="" decoding="async" />
+      <img className="parallax__mountain2" src="./parallax/4Mountain.svg" alt="" decoding="async" />
+      <img className="parallax__crater" src="./parallax/5Crater.svg" alt="" decoding="async" />
+      <img className="parallax__sun" src="./parallax/6Sun.svg" alt="" decoding="async" />
 
-      <SpacemanCanvas scrollContainer={scrollContainer} />
+      {showSpaceman && (
+        <Suspense fallback={null}>
+          <SpacemanCanvas />
+        </Suspense>
+      )}
     </section>
   );
 };

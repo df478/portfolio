@@ -1,19 +1,10 @@
-import emailjs from "@emailjs/browser";
 import { motion, useAnimation } from "framer-motion";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect } from "react";
 
 import { SectionWrapper } from "../hoc";
 import { styles } from "../styles";
 
 const Contact = () => {
-  const formRef = useRef();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
-  const [loading, setLoading] = useState(false);
   const controls = useAnimation();
 
   useEffect(() => {
@@ -76,7 +67,7 @@ const Contact = () => {
             type='submit'
             className='bg-tertiary py-3 px-8 w-fit text-white font-bold shadow-md shadow-primary '
           >
-            {loading ? "Sending..." : "Send"}
+            Send
           </button>
         </form>
       </motion.div>

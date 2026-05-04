@@ -38,6 +38,8 @@ const ProjectCard = ({
         <img
           src={image}
           alt='project_image'
+          loading={index === 0 ? "eager" : "lazy"}
+          decoding='async'
           className='w-full h-auto object-cover md:rounded-3xl'
         />
       </div>
