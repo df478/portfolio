@@ -2,10 +2,12 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { close, menu } from "../assets";
 import { navLinks } from "../data";
+import { useLanguage } from "../context/LanguageContext";
 
 const Navbar = () => {
   const [active, setActive] = useState("hero");
   const [toggle, setToggle] = useState(false);
+  const { language, toggleLanguage } = useLanguage();
 
   useEffect(() => {
     const sections = document.querySelectorAll("div[id]");
@@ -46,7 +48,15 @@ const Navbar = () => {
           </p>
         </Link>
 
-        <ul className='list-none hidden sm:flex flex-col gap-5'>
+        <div className='hidden sm:flex flex-col items-end gap-5'>
+          <button
+            type='button'
+            onClick={toggleLanguage}
+            className='pointer-events-auto rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-bold tracking-[0.2em] text-white transition-colors hover:bg-white/10'
+          >
+            {language === "en" ? "ES" : "EN"}
+          </button>
+        <ul className='list-none flex flex-col gap-5'>
           {navLinks.map((nav) => (
             <li
               key={nav.id}
@@ -58,12 +68,20 @@ const Navbar = () => {
               {active === nav.id && (
                 <div className="fixed right-10 w-2 h-6 lg:h-8 bg-quaternary"></div>
               )}
-              <a href={`#${nav.id}`}>{nav.title}</a>
+              <a href={`#${nav.id}`}>{nav.title[language]}</a>
             </li>
           ))}
         </ul>
+        </div>
 
         <div className='sm:hidden flex flex-1 justify-end items-center'>
+          <button
+            type='button'
+            onClick={toggleLanguage}
+            className='mr-4 pointer-events-auto rounded-full border border-white/20 bg-white/5 px-3 py-2 text-[11px] font-bold tracking-[0.2em] text-white'
+          >
+            {language === "en" ? "ES" : "EN"}
+          </button>
           <img
             src={toggle ? close : menu}
             alt='menu'
@@ -92,7 +110,7 @@ const Navbar = () => {
                       setActive(nav.id);
                     }}
                   >
-                    {nav.title}
+                    {nav.title[language]}
                   </a>
                 </li>
               ))}

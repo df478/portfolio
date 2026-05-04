@@ -1,10 +1,12 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+import { useLanguage } from "../context/LanguageContext";
 import Position from "./Position";
 
 const SpacemanCanvas = lazy(() => import("./Spaceman"));
 
 const Hero = () => {
   const [showSpaceman, setShowSpaceman] = useState(false);
+  const { language } = useLanguage();
 
   useEffect(() => {
     const isSmallScreen = window.matchMedia("(max-width: 767px)").matches;
@@ -38,7 +40,7 @@ const Hero = () => {
         </div>
         <div className="flex-1 flex justify-start lg:justify-end mt-4 sm:mt-14 ml-8 xs:ml-[-4vh] sm:ml-[-17vh] md:ml-[-26vh] lg:mt-10 2xl:mt-0">
           <div className='font-bold text-[20px] sm:text-[30px] md:text-[36px] 2xl:text-[46px] sm:leading-[40px] md:leading-[50px] 2xl:leading-[60px] streaky-glow max-w-sm 2xl:max-w-lg text-white text-left'>
-            Strong desire <br/> to contribute to projects that drive meaningful change.
+            {language === "en" ? "Strong desire" : "Gran deseo"} <br/> {language === "en" ? "to contribute to projects that drive meaningful change." : "de contribuir a proyectos que generen un cambio real."}
           </div>
         </div>
       </div>

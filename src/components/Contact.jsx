@@ -1,11 +1,14 @@
 import { motion, useAnimation } from "framer-motion";
 import React, { useEffect } from "react";
 
+import { contactLinks, profile } from "../data";
+import { useLanguage } from "../context/LanguageContext";
 import { SectionWrapper } from "../hoc";
 import { styles } from "../styles";
 
 const Contact = () => {
   const controls = useAnimation();
+  const { language } = useLanguage();
 
   useEffect(() => {
     controls.start("show");
@@ -35,41 +38,36 @@ const Contact = () => {
         }}
         className='flex-[0.8] md:pb-40 mx-4 sm:mx-auto'
       >
-        <h3 className={styles.sectionText}>Contact</h3>
+        <h3 className={styles.sectionText}>{language === "en" ? "Contact" : "Contacto"}</h3>
+        <p className='mt-8 max-w-2xl text-secondary text-base sm:text-lg leading-relaxed'>
+          {language === "en"
+            ? "If you want to talk about a role, a collaboration, or an idea worth building, the fastest way to reach me is through email or LinkedIn."
+            : "Si quieres hablar sobre una oportunidad, una colaboracion o una idea que valga la pena construir, la forma mas rapida de contactarme es por correo o LinkedIn."}
+        </p>
 
-        <form
-          action="https://getform.io/f/amdjmlpb"
-          method="POST"
-          className="mt-12 gap-4 flex flex-col"
-        >
-          <span className='text-white font-medium mt-3'>Full Name</span>
-          <input
-            type="text"
-            name="name"
-            placeholder="Enter your full name"
-            className="bg-tertiary p-4 text-white border font-medium"
-          />
-          <span className='text-white font-medium mt-3'>Email Address</span>
-          <input
-            type="text"
-            name="email"
-            placeholder="Enter your email address"
-            className="bg-tertiary p-4 text-white border font-medium"
-          />
-          <span className='text-white font-medium mt-3'>Message</span>
-          <textarea
-            name="message"
-            placeholder="Enter your message"
-            rows="10"
-            className="bg-tertiary p-4 text-white border font-medium"
-          />
-          <button
-            type='submit'
-            className='bg-tertiary py-3 px-8 w-fit text-white font-bold shadow-md shadow-primary '
-          >
-            Send
-          </button>
-        </form>
+        <div className='mt-10 grid gap-4 sm:grid-cols-2'>
+          {contactLinks.map((link) => (
+            <a
+              key={link.label.en}
+              href={link.href}
+              target={link.href.startsWith("mailto:") ? undefined : "_blank"}
+              rel={link.href.startsWith("mailto:") ? undefined : "noreferrer"}
+              className='rounded-2xl border border-white/10 bg-tertiary/70 p-5 transition-transform duration-300 hover:-translate-y-1'
+            >
+              <p className='text-sm uppercase tracking-[0.2em] text-quaternary'>{link.label[language]}</p>
+              <p className='mt-3 text-lg font-semibold text-white'>{link.value[language]}</p>
+              <p className='mt-2 text-sm text-secondary'>{link.note[language]}</p>
+            </a>
+          ))}
+        </div>
+
+        <div className='mt-8 rounded-2xl border border-white/10 bg-white/5 p-6'>
+          <p className='text-sm uppercase tracking-[0.2em] text-quaternary'>{language === "en" ? "Based in" : "Ubicado en"}</p>
+          <p className='mt-3 text-xl font-semibold text-white'>{profile.location}</p>
+          <p className='mt-3 text-secondary'>
+            {language === "en" ? "Languages" : "Idiomas"}: {profile.languages[language].join(" · ")}
+          </p>
+        </div>
       </motion.div>
     </div>
   );
