@@ -1,6 +1,6 @@
 const styles = {
   sectionText:
-    "text-white font-bold md:text-[80px] sm:text-[50px] text-[40px]",
+    "block text-white font-bold leading-[0.95] text-[40px] sm:text-[50px] md:text-[80px]",
 };
 
 export { styles };

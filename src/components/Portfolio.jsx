@@ -6,7 +6,7 @@ import { portfolio } from "../data";
 import { useLanguage } from "../context/LanguageContext";
 import { SectionWrapper } from "../hoc";
 import { styles } from "../styles";
-import { fadeIn, textVariant } from "../utils/motion";
+import { fadeIn } from "../utils/motion";
 import TechBadge from "./TechBadge";
 
 const GitHubIcon = () => (
@@ -163,9 +163,9 @@ const Portfolio = () => {
 
   return (
     <div className='text-center md:text-left md:px-20 lg:px-40'>
-      <motion.div variants={textVariant()}>
+      <div>
         <h2 className={`${styles.sectionText}`}>{labels.title}</h2>
-      </motion.div>
+      </div>
 
       <div className='mt-10 md:mt-20 flex flex-col gap-10 md:gap-20'>
         {portfolio.map((project, index) => (

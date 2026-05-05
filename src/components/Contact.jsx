@@ -1,7 +1,7 @@
 import { motion, useAnimation } from "framer-motion";
 import React, { useEffect } from "react";
 
-import { contactLinks, profile } from "../data";
+import { contactLinks, profile,languages } from "../data";
 import { useLanguage } from "../context/LanguageContext";
 import { SectionWrapper } from "../hoc";
 import { styles } from "../styles";
@@ -61,13 +61,31 @@ const Contact = () => {
           ))}
         </div>
 
+        <div className='mt-8 rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8'>
+        <p className='text-sm uppercase tracking-[0.2em] text-quaternary'>
+          {language === "en" ? "Languages" : "Idiomas"}
+        </p>
+
+        <div className='mt-5 grid gap-4 md:grid-cols-2'>
+          {languages.map((item) => (
+            <div
+              key={item.name[language]}
+              className='rounded-2xl border border-white/10 bg-tertiary/40 p-5'
+            >
+              <p className='text-lg font-semibold text-white'>{item.name[language]}</p>
+              <p className='mt-2 text-secondary'>{item.level[language]}</p>
+            </div>
+          ))}
+        </div>
+
         <div className='mt-8 rounded-2xl border border-white/10 bg-white/5 p-6'>
           <p className='text-sm uppercase tracking-[0.2em] text-quaternary'>{language === "en" ? "Based in" : "Ubicado en"}</p>
           <p className='mt-3 text-xl font-semibold text-white'>{profile.location}</p>
-          <p className='mt-3 text-secondary'>
-            {language === "en" ? "Languages" : "Idiomas"}: {profile.languages[language].join(" · ")}
-          </p>
         </div>
+
+        
+
+      </div>
       </motion.div>
     </div>
   );

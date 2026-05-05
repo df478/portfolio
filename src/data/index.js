@@ -97,7 +97,7 @@ const portfolio = [
       es: "2do lugar, Microsoft Innovation Challenge - Noviembre 2025"
     },
     stack: ["FastAPI", "React", "Azure OpenAI", "AI Search", "Service Bus", "Key Vault", "Blob Storage"],
-    liveUrl: null,
+    liveUrl: "https://v0-uni-flow-assist-website.vercel.app/",
     repoUrl: "https://github.com/df478/Opticloud2",
     videoUrl: "https://www.youtube.com/watch?v=6nSfAGvXe2A",
     image: oscs,
@@ -174,7 +174,7 @@ const contactLinks = [
   },
   {
     label: { en: "LinkedIn", es: "LinkedIn" },
-    value: { en: "linkedin.com/in/eleazarcondori", es: "linkedin.com/in/eleazarcondori" },
+    value: { en: "linkedin.com/in/eleazar-condori", es: "linkedin.com/in/eleazar-condori" },
     href: "https://www.linkedin.com/in/eleazar-condori/",
     note: {
       en: "Professional background and networking",
